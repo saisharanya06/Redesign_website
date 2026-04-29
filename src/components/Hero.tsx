@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Particles from "./Particles";
-import heroPalm from "@/assets/hero-palm.jpg";
+import heroPalm from "@/assets/palm-illustration.png";
 
 const initials = ["RS", "MV", "DK", "AN"];
 
@@ -92,36 +92,60 @@ const Hero = () => {
 
         {/* Palm visual */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
+          transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
           className="relative aspect-[4/5] max-w-md mx-auto w-full"
         >
-          <div className="absolute inset-0 rounded-[2rem] bg-gradient-mystic glow-gold animate-glow-pulse" />
-          <div className="absolute inset-2 rounded-[1.85rem] overflow-hidden glass-strong">
+          {/* soft ambient glow behind palm */}
+          <div className="pointer-events-none absolute inset-8 rounded-full bg-primary/10 blur-3xl" />
+
+          {/* palm illustration with breathing + soft glow */}
+          <div className="relative w-full h-full flex items-center justify-center">
             <img
               src={heroPalm}
-              alt="Mystical palm reading"
-              className="w-full h-full object-cover opacity-90 animate-float"
+              alt="Glowing palm illustration with heart, head and life lines"
+              className="relative w-full h-full object-contain animate-breathe animate-soft-glow"
             />
-            {/* scanning line overlay */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <div
-                className="absolute left-0 right-0 h-24 bg-gradient-to-b from-transparent via-primary/40 to-transparent blur-md"
-                style={{ animation: "scan-sweep 4s ease-in-out infinite" }}
-              />
-            </div>
-            {/* badge */}
-            <div className="absolute top-4 left-4 glass rounded-full px-3 py-1 text-xs uppercase tracking-wider text-primary">
-              Heart · Head · Life Line
-            </div>
-            <div className="absolute bottom-4 right-4 glass rounded-2xl px-4 py-3 text-right">
-              <div className="text-2xl font-display text-gold-gradient">98%</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Accuracy</div>
-            </div>
+
+            {/* labels - fade in on load */}
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 1.0 }}
+              className="absolute top-[28%] right-2 sm:right-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/90 flex items-center gap-2"
+            >
+              <span className="h-px w-6 bg-primary/60" /> Heart Line
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 1.25 }}
+              className="absolute top-[42%] right-2 sm:right-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/90 flex items-center gap-2"
+            >
+              <span className="h-px w-6 bg-primary/60" /> Head Line
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 1.5 }}
+              className="absolute top-[60%] right-2 sm:right-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/90 flex items-center gap-2"
+            >
+              <span className="h-px w-6 bg-primary/60" /> Life Line
+            </motion.div>
+
+            {/* accuracy badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.7 }}
+              whileHover={{ scale: 1.05 }}
+              className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 glass rounded-2xl px-4 py-3 text-center animate-accuracy-pulse cursor-default"
+            >
+              <div className="text-2xl font-display text-gold-gradient leading-none">98%</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Accuracy</div>
+            </motion.div>
           </div>
-          {/* orbiting ring */}
-          <div className="absolute -inset-6 rounded-full border border-primary/15 animate-spin-slow pointer-events-none" />
         </motion.div>
       </div>
     </section>
