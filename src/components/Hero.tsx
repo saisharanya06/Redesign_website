@@ -8,7 +8,7 @@ const initials = ["RS", "MV", "DK", "AN"];
 const Hero = () => {
   return (
     <section className="relative min-h-screen pt-32 pb-20 overflow-hidden noise">
-      <Particles count={60} />
+      <Particles count={28} />
       {/* glow orbs */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[600px] rounded-full bg-secondary/20 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-primary/10 blur-[100px]" />
