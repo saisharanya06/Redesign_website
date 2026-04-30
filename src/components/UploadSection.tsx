@@ -7,16 +7,26 @@ type Side = "left" | "right";
 const PalmUpload = ({ side, label, hint }: { side: Side; label: string; hint: string }) => {
   const [preview, setPreview] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
+  const [progress, setProgress] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file?: File) => {
     if (!file) return;
     setScanning(true);
+    setProgress(0);
     const url = URL.createObjectURL(file);
-    setTimeout(() => {
-      setPreview(url);
-      setScanning(false);
-    }, 1200);
+    const start = performance.now();
+    const duration = 1800;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / duration);
+      setProgress(Math.round(p * 100));
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        setPreview(url);
+        setScanning(false);
+      }
+    };
+    requestAnimationFrame(tick);
   };
 
   return (
