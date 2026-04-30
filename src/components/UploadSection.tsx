@@ -55,7 +55,9 @@ const PalmUpload = ({ side, label, hint }: { side: Side; label: string; hint: st
             <>
               <img src={preview} alt={label} className="w-full h-full object-cover" />
               <div className="absolute inset-0 ring-2 ring-primary/40 rounded-xl pointer-events-none" />
-              <div className="absolute inset-0 bg-primary/5 animate-pulse pointer-events-none" />
+              {/* success ripple */}
+              <span className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-primary/60 animate-ripple" />
+              <span className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-primary/40 animate-ripple" style={{ animationDelay: "0.4s" }} />
             </>
           ) : scanning ? (
             <div className="relative w-full h-full">
@@ -193,11 +195,6 @@ const UploadSection = () => {
           </div>
         </motion.div>
 
-        <div className="mt-8 grid sm:grid-cols-3 gap-3 text-xs text-muted-foreground">
-          <p>Take photos in good natural light, palm facing up, fingers slightly spread</p>
-          <p>Your images are encrypted end-to-end — never shared or stored beyond your reading</p>
-          <p>Results in seconds — no waiting, no email, no sign-up required</p>
-        </div>
       </div>
     </section>
   );
