@@ -44,10 +44,10 @@ const Process = () => {
               <motion.div
                 key={s.num}
                 onMouseEnter={() => setActive(i)}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 60, filter: "blur(8px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: i * 0.12 }}
+                transition={{ duration: 0.8, delay: i * 0.18, ease: [0.22, 1, 0.36, 1] }}
                 animate={{
                   scale: isActive ? 1.03 : 1,
                   opacity: isDim ? 0.55 : 1,
