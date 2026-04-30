@@ -1,19 +1,9 @@
 import { motion } from "framer-motion";
-import { Camera, Cpu, ScrollText, Sun, ShieldCheck, Zap } from "lucide-react";
+import { Camera, Cpu, ScrollText } from "lucide-react";
 import { useState } from "react";
 
 const steps = [
-  {
-    num: "01",
-    icon: Camera,
-    title: "Capture & Upload",
-    desc: "Take a clear photo of both palms in good light — natural or bright indoor. Upload directly from your camera or gallery.",
-    tips: [
-      { icon: Sun, text: "Take photos in good natural light, palm facing up, fingers slightly spread" },
-      { icon: ShieldCheck, text: "Your images are encrypted end-to-end — never shared or stored beyond your reading" },
-      { icon: Zap, text: "Results in seconds — no waiting, no email, no sign-up required" },
-    ],
-  },
+  { num: "01", icon: Camera, title: "Capture & Upload", desc: "Take a clear photo of both palms in good light — natural or bright indoor. Upload directly from your camera or gallery." },
   { num: "02", icon: Cpu, title: "Rekha Analysis", desc: "Our AI maps 80+ palm markers — major lines, mounts, and minor markings — cross-referenced with classical palmistry texts." },
   { num: "03", icon: ScrollText, title: "Your Life Blueprint", desc: "Receive a personalised report on personality, relationships, career, and destiny — then ask Rekha anything in a live AI chat." },
 ];
