@@ -83,13 +83,3 @@ const Process = () => {
 };
 
 export default Process;
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default Process;
