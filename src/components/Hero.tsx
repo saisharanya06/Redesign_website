@@ -149,41 +149,29 @@ const Hero = () => {
               className="relative w-full h-full object-contain animate-breathe animate-soft-glow"
             />
 
+            {/* Rating pill — top right */}
             <motion.div
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 1.0 }}
-              className="absolute top-[28%] right-2 sm:right-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/90 flex items-center gap-2"
-            >
-              <span className="h-px w-6 bg-primary/60" /> Heart Line
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 1.25 }}
-              className="absolute top-[42%] right-2 sm:right-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/90 flex items-center gap-2"
-            >
-              <span className="h-px w-6 bg-primary/60" /> Head Line
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 1.5 }}
-              className="absolute top-[60%] right-2 sm:right-4 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/90 flex items-center gap-2"
-            >
-              <span className="h-px w-6 bg-primary/60" /> Life Line
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.7 }}
-              whileHover={{ scale: 1.05 }}
-              className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 glass rounded-2xl px-4 py-3 text-center animate-accuracy-pulse cursor-default"
+              transition={{ duration: 0.8, delay: 0.9 }}
+              className="absolute top-3 right-3 sm:top-5 sm:right-5 inline-flex items-center gap-2 px-4 py-2 rounded-full glass-strong text-xs sm:text-sm"
             >
-              <div className="text-2xl font-display text-gold-gradient leading-none tabular-nums">{accuracy}%</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Accuracy</div>
+              <span className="text-primary">★</span>
+              <span className="font-semibold text-foreground">4.9</span>
+              <span className="text-muted-foreground">10,000+ readings</span>
             </motion.div>
+          </motion.div>
+
+          {/* 98% Accuracy badge — bottom left, outside the image */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.1 }}
+            whileHover={{ scale: 1.05 }}
+            className="absolute -bottom-4 -left-2 sm:-bottom-6 sm:-left-6 glass-strong rounded-2xl px-5 py-3 text-center animate-accuracy-pulse cursor-default"
+          >
+            <div className="text-3xl font-display text-gold-gradient leading-none tabular-nums">{accuracy}%</div>
+            <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mt-1.5">Accuracy</div>
           </motion.div>
         </motion.div>
       </div>
