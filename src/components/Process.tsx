@@ -73,25 +73,16 @@ const Process = () => {
                 <p className={`text-sm max-w-xs mx-auto leading-relaxed transition-colors ${isActive ? "text-foreground" : "text-muted-foreground"}`}>
                   {s.desc}
                 </p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
 
-                {/* Step 1 info card with tips */}
-                {s.tips && (
-                  <motion.div
-                    initial={false}
-                    animate={{ opacity: isActive ? 1 : 0.85 }}
-                    className="mt-5 rounded-xl bg-background/50 border border-border/60 p-4 text-left space-y-2.5 relative overflow-hidden"
-                  >
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
-                    {s.tips.map(({ icon: Ic, text }) => (
-                      <div key={text} className="relative flex items-start gap-2.5 text-xs text-muted-foreground">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                          <Ic className="h-3 w-3" />
-                        </span>
-                        <span className="leading-relaxed">{text}</span>
-                      </div>
-                    ))}
-                  </motion.div>
-                )}
+export default Process;
               </motion.div>
             );
           })}
