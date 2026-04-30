@@ -7,16 +7,26 @@ type Side = "left" | "right";
 const PalmUpload = ({ side, label, hint }: { side: Side; label: string; hint: string }) => {
   const [preview, setPreview] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
+  const [progress, setProgress] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file?: File) => {
     if (!file) return;
     setScanning(true);
+    setProgress(0);
     const url = URL.createObjectURL(file);
-    setTimeout(() => {
-      setPreview(url);
-      setScanning(false);
-    }, 1200);
+    const start = performance.now();
+    const duration = 1800;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / duration);
+      setProgress(Math.round(p * 100));
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        setPreview(url);
+        setScanning(false);
+      }
+    };
+    requestAnimationFrame(tick);
   };
 
   return (
@@ -60,15 +70,45 @@ const PalmUpload = ({ side, label, hint }: { side: Side; label: string; hint: st
               <span className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-primary/40 animate-ripple" style={{ animationDelay: "0.4s" }} />
             </>
           ) : scanning ? (
-            <div className="relative w-full h-full">
-              <div className="absolute inset-0 animate-shimmer" />
+            <div className="relative w-full h-full bg-background/60">
+              {/* shimmer base */}
+              <div className="absolute inset-0 animate-shimmer opacity-70" />
+              {/* grid overlay */}
               <div
-                className="absolute left-0 right-0 h-16 bg-gradient-to-b from-transparent via-primary/50 to-transparent blur-sm"
-                style={{ animation: "scan-sweep 1.2s ease-in-out infinite" }}
+                className="absolute inset-0 opacity-30"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(hsl(46 75% 55% / 0.25) 1px, transparent 1px), linear-gradient(90deg, hsl(46 75% 55% / 0.25) 1px, transparent 1px)",
+                  backgroundSize: "24px 24px",
+                }}
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                <Sparkles className="h-6 w-6 text-primary animate-pulse" />
-                <p className="text-xs uppercase tracking-widest text-primary">Scanning…</p>
+              {/* scanning sweep */}
+              <div
+                className="absolute left-0 right-0 h-20 bg-gradient-to-b from-transparent via-primary/60 to-transparent blur-md"
+                style={{ animation: "scan-sweep 1.6s ease-in-out infinite" }}
+              />
+              {/* corner brackets */}
+              <span className="absolute top-2 left-2 h-4 w-4 border-t-2 border-l-2 border-primary/70 rounded-tl" />
+              <span className="absolute top-2 right-2 h-4 w-4 border-t-2 border-r-2 border-primary/70 rounded-tr" />
+              <span className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-primary/70 rounded-bl" />
+              <span className="absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-primary/70 rounded-br" />
+              {/* center label */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6">
+                <Sparkles className="h-7 w-7 text-primary animate-pulse" />
+                <p className="text-xs uppercase tracking-[0.3em] text-primary">Scanning…</p>
+                <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Mapping 80+ palm markers
+                </p>
+                {/* progress */}
+                <div className="w-3/4 mt-2">
+                  <div className="h-1 rounded-full bg-background/70 overflow-hidden border border-primary/20">
+                    <div
+                      className="h-full bg-gradient-gold transition-[width] duration-100 ease-out"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                  <p className="mt-1.5 text-center text-[10px] tabular-nums text-muted-foreground">{progress}%</p>
+                </div>
               </div>
             </div>
           ) : (
