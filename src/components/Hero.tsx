@@ -1,15 +1,49 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import Particles from "./Particles";
 import heroPalm from "@/assets/palm-illustration.png";
 
 const initials = ["RS", "MV", "DK", "AN"];
 
+const useCountUp = (target: number, duration = 1600, start = 90) => {
+  const [val, setVal] = useState(start);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(Math.round(start + (target - start) * eased));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    const id = setTimeout(() => { raf = requestAnimationFrame(tick); }, 1200);
+    return () => { clearTimeout(id); cancelAnimationFrame(raf); };
+  }, [target, duration, start]);
+  return val;
+};
+
 const Hero = () => {
+  const accuracy = useCountUp(98);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  // Mouse-based tilt
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 80, damping: 18 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 80, damping: 18 });
+
+  const handleMove = (e: React.MouseEvent) => {
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (!r) return;
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const handleLeave = () => { mx.set(0); my.set(0); };
+
   return (
     <section className="relative min-h-screen pt-32 pb-20 overflow-hidden noise">
       <Particles count={28} />
-      {/* glow orbs */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[600px] rounded-full bg-secondary/20 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-primary/10 blur-[100px]" />
 
@@ -92,23 +126,29 @@ const Hero = () => {
 
         {/* Palm visual */}
         <motion.div
+          ref={wrapRef}
+          onMouseMove={handleMove}
+          onMouseLeave={handleLeave}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
           className="relative aspect-[4/5] max-w-md mx-auto w-full"
+          style={{ perspective: 1000 }}
         >
-          {/* soft ambient glow behind palm */}
+          {/* radial gradient behind palm */}
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,hsl(46_75%_55%/0.18),transparent_60%)] blur-2xl" />
           <div className="pointer-events-none absolute inset-8 rounded-full bg-primary/10 blur-3xl" />
 
-          {/* palm illustration with breathing + soft glow */}
-          <div className="relative w-full h-full flex items-center justify-center">
+          <motion.div
+            style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+            className="relative w-full h-full flex items-center justify-center"
+          >
             <img
               src={heroPalm}
               alt="Glowing palm illustration with heart, head and life lines"
               className="relative w-full h-full object-contain animate-breathe animate-soft-glow"
             />
 
-            {/* labels - fade in on load */}
             <motion.div
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
@@ -134,7 +174,6 @@ const Hero = () => {
               <span className="h-px w-6 bg-primary/60" /> Life Line
             </motion.div>
 
-            {/* accuracy badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -142,10 +181,10 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
               className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 glass rounded-2xl px-4 py-3 text-center animate-accuracy-pulse cursor-default"
             >
-              <div className="text-2xl font-display text-gold-gradient leading-none">98%</div>
+              <div className="text-2xl font-display text-gold-gradient leading-none tabular-nums">{accuracy}%</div>
               <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Accuracy</div>
             </motion.div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
