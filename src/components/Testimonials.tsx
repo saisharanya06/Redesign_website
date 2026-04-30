@@ -48,10 +48,10 @@ const Testimonials = () => (
   <section id="testimonials" className="relative py-24 overflow-hidden">
     <div className="mx-auto max-w-6xl px-4 sm:px-8">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="text-center max-w-2xl mx-auto mb-12"
       >
         <p className="text-xs uppercase tracking-[0.3em] text-primary mb-4">Real Experiences</p>
