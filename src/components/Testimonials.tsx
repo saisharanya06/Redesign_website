@@ -61,21 +61,28 @@ const Testimonials = () => (
         <p className="mt-5 text-muted-foreground">Here's what they say after their reading.</p>
       </motion.div>
 
-      <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto mb-14">
-        {stats.map((s, i) => (
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-60px" }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.15 } } }}
+        className="grid grid-cols-3 gap-4 max-w-3xl mx-auto mb-14"
+      >
+        {stats.map((s) => (
           <motion.div
             key={s.l}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="text-center glass rounded-2xl py-5"
+            variants={{
+              hidden: { opacity: 0, y: 30, scale: 0.92 },
+              show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            whileHover={{ y: -4, scale: 1.03 }}
+            className="text-center glass rounded-2xl py-5 hover:border-primary/40 transition-colors"
           >
             <div className="font-display text-3xl sm:text-4xl text-gold-gradient">{s.v}</div>
             <div className="mt-1 text-[11px] uppercase tracking-widest text-muted-foreground">{s.l}</div>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
 
     {/* infinite marquee */}
