@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
-import { Camera, Upload, Check, RotateCcw, Sparkles, Lock, Zap, ShieldCheck } from "lucide-react";
+import { Camera, Upload, Check, RotateCcw, Sparkles, Plus } from "lucide-react";
 
 type Side = "left" | "right";
 
@@ -31,119 +31,83 @@ const PalmUpload = ({ side, label, hint }: { side: Side; label: string; hint: st
 
   return (
     <motion.div
-      whileHover={{ rotateX: 2, rotateY: side === "left" ? -2 : 2, y: -4 }}
+      whileHover={{ y: -3 }}
       transition={{ type: "spring", stiffness: 200, damping: 20 }}
       className="relative group"
-      style={{ transformStyle: "preserve-3d", perspective: 1000 }}
     >
       <div
-        className={`relative rounded-2xl glass-strong p-5 transition-all duration-500 ${
-          preview ? "border-primary/50 glow-gold" : "hover:border-primary/30"
-        }`}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          handleFile(e.dataTransfer.files?.[0]);
+        }}
+        className={`relative rounded-2xl border border-dashed ${
+          preview ? "border-primary/50" : "border-primary/25"
+        } bg-background/30 px-6 py-8 transition-all duration-500 min-h-[280px] flex flex-col`}
       >
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <p className="font-display text-xl text-foreground">{label}</p>
-            <p className="text-xs text-muted-foreground">{hint}</p>
-          </div>
-          {preview && (
-            <span className="inline-flex items-center gap-1 text-xs text-primary">
-              <Check className="h-3.5 w-3.5" /> Ready
-            </span>
-          )}
+        {/* Header */}
+        <div className="text-center">
+          <p className="font-display text-2xl text-foreground">{label}</p>
+          <p className="text-sm text-muted-foreground mt-1">{hint}</p>
         </div>
 
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            handleFile(e.dataTransfer.files?.[0]);
-          }}
-          className="relative aspect-square rounded-xl border border-dashed border-primary/25 bg-background/40 overflow-hidden flex items-center justify-center"
-        >
+        {/* Center area */}
+        <div className="flex-1 flex items-center justify-center my-5">
           {preview ? (
-            <>
+            <div className="relative w-32 h-32 rounded-xl overflow-hidden ring-2 ring-primary/40">
               <img src={preview} alt={label} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 ring-2 ring-primary/40 rounded-xl pointer-events-none" />
-              {/* success ripple */}
-              <span className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-primary/60 animate-ripple" />
-              <span className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-primary/40 animate-ripple" style={{ animationDelay: "0.4s" }} />
-            </>
+              <span className="absolute top-1.5 right-1.5 inline-flex items-center gap-1 text-[10px] text-primary bg-background/80 px-1.5 py-0.5 rounded-full">
+                <Check className="h-3 w-3" /> Ready
+              </span>
+            </div>
           ) : scanning ? (
-            <div className="relative w-full h-full bg-background/60">
-              {/* shimmer base */}
+            <div className="relative w-40 h-40 rounded-xl overflow-hidden border border-primary/30 bg-background/60">
               <div className="absolute inset-0 animate-shimmer opacity-70" />
-              {/* grid overlay */}
               <div
-                className="absolute inset-0 opacity-30"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(hsl(46 75% 55% / 0.25) 1px, transparent 1px), linear-gradient(90deg, hsl(46 75% 55% / 0.25) 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
-                }}
-              />
-              {/* scanning sweep */}
-              <div
-                className="absolute left-0 right-0 h-20 bg-gradient-to-b from-transparent via-primary/60 to-transparent blur-md"
+                className="absolute left-0 right-0 h-16 bg-gradient-to-b from-transparent via-primary/60 to-transparent blur-md"
                 style={{ animation: "scan-sweep 1.6s ease-in-out infinite" }}
               />
-              {/* corner brackets */}
-              <span className="absolute top-2 left-2 h-4 w-4 border-t-2 border-l-2 border-primary/70 rounded-tl" />
-              <span className="absolute top-2 right-2 h-4 w-4 border-t-2 border-r-2 border-primary/70 rounded-tr" />
-              <span className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-primary/70 rounded-bl" />
-              <span className="absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-primary/70 rounded-br" />
-              {/* center label */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6">
-                <Sparkles className="h-7 w-7 text-primary animate-pulse" />
-                <p className="text-xs uppercase tracking-[0.3em] text-primary">Scanning…</p>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                  Mapping 80+ palm markers
-                </p>
-                {/* progress */}
-                <div className="w-3/4 mt-2">
-                  <div className="h-1 rounded-full bg-background/70 overflow-hidden border border-primary/20">
-                    <div
-                      className="h-full bg-gradient-gold transition-[width] duration-100 ease-out"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                  <p className="mt-1.5 text-center text-[10px] tabular-nums text-muted-foreground">{progress}%</p>
-                </div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary animate-pulse" />
+                <p className="text-[10px] uppercase tracking-[0.3em] text-primary">Scanning</p>
+                <p className="text-[10px] tabular-nums text-muted-foreground">{progress}%</p>
               </div>
             </div>
           ) : (
-            <div className="text-center px-6">
-              <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-                <Upload className="h-5 w-5 text-primary" />
-              </div>
-              <p className="text-sm text-foreground">Drop palm photo here</p>
-              <p className="text-xs text-muted-foreground mt-1">or pick a source below</p>
-            </div>
+            <button
+              onClick={() => fileRef.current?.click()}
+              aria-label={`Add ${label} photo`}
+              className="relative h-16 w-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center hover:bg-primary/20 hover:scale-105 transition-all"
+            >
+              <Plus className="h-6 w-6 text-primary" strokeWidth={1.5} />
+            </button>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2 mt-4">
+        {/* Footer buttons */}
+        <div className="flex items-center justify-center gap-3">
           <button
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center justify-center gap-2 py-2.5 rounded-lg glass hover:border-primary/40 text-sm transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-5 py-1.5 rounded-full border border-border/60 bg-background/40 text-sm text-foreground hover:border-primary/40 transition-colors"
           >
-            <Upload className="h-4 w-4" /> Upload
+            <Upload className="h-3.5 w-3.5" /> Upload
           </button>
           <button
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center justify-center gap-2 py-2.5 rounded-lg glass hover:border-primary/40 text-sm transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-5 py-1.5 rounded-full border border-border/60 bg-background/40 text-sm text-foreground hover:border-primary/40 transition-colors"
           >
-            <Camera className="h-4 w-4" /> Camera
+            <Camera className="h-3.5 w-3.5" /> Camera
           </button>
+          {preview && (
+            <button
+              onClick={() => setPreview(null)}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs text-muted-foreground hover:text-primary transition-colors"
+            >
+              <RotateCcw className="h-3 w-3" /> Retake
+            </button>
+          )}
         </div>
-        {preview && (
-          <button
-            onClick={() => setPreview(null)}
-            className="mt-3 w-full inline-flex items-center justify-center gap-2 text-xs text-muted-foreground hover:text-primary transition-colors"
-          >
-            <RotateCcw className="h-3 w-3" /> Retake
-          </button>
-        )}
+
         <input
           ref={fileRef}
           type="file"
@@ -176,11 +140,6 @@ const UploadSection = () => {
             Upload both palms. Our AI, trained on centuries of palmistry tradition, reads what eyes alone cannot see —
             your personality, your path, and what lies ahead.
           </p>
-          <div className="mt-5 inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="text-foreground font-semibold">2 people</span>
-            <span className="text-muted-foreground">got their reading today</span>
-          </div>
         </motion.div>
 
         <motion.div
@@ -190,47 +149,53 @@ const UploadSection = () => {
           transition={{ duration: 0.8 }}
           className="glass-strong rounded-3xl p-6 sm:p-10"
         >
-          <div className="flex items-center justify-between mb-6">
-            <p className="text-xs uppercase tracking-[0.25em] text-primary">✦ Step 1 of 2 — Upload Your Palms</p>
-            <div className="hidden sm:flex items-center gap-1.5">
-              <span className="h-1.5 w-8 rounded-full bg-primary" />
-              <span className="h-1.5 w-8 rounded-full bg-muted" />
+          {/* Top row: step pill + counter */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/40 bg-primary/5 text-[11px] uppercase tracking-[0.25em] text-primary">
+              ✦ Step 1 of 2 — Upload Your Palms
+            </span>
+            <div className="inline-flex items-center gap-2 text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-foreground font-semibold">2 people</span>
+              <span className="text-muted-foreground">got their reading today</span>
             </div>
           </div>
 
-          <div className="mb-6">
-            <label className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">Your Name</label>
+          {/* Name */}
+          <div className="mb-8">
+            <label className="block text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3">Your Name</label>
             <input
               type="text"
-              placeholder="Enter your full name"
-              className="w-full bg-background/50 border border-border rounded-xl px-4 py-3 outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all"
+              placeholder="e.g. Aanya"
+              className="w-full bg-background/40 border border-border/60 rounded-full px-5 py-3.5 outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all"
             />
           </div>
 
+          {/* Palms */}
           <div className="grid sm:grid-cols-2 gap-5">
             <PalmUpload side="left" label="Left Palm" hint="Innate traits & potential" />
             <PalmUpload side="right" label="Right Palm" hint="Current path & destiny" />
           </div>
 
-          <button className="mt-8 w-full sm:w-auto sm:mx-auto sm:flex relative group inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-gradient-gold text-primary-foreground font-medium animate-glow-pulse hover:scale-[1.02] transition-transform">
-            Analyse My Destiny ✦
-          </button>
+          {/* CTA */}
+          <div className="mt-10 flex flex-col items-center">
+            <button className="relative group inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full bg-gradient-gold text-primary-foreground font-medium animate-glow-pulse hover:scale-[1.02] transition-transform">
+              Analyse My Destiny ✦
+            </button>
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              Instant · No subscription · No account needed
+            </p>
+          </div>
 
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Instant · No subscription · No account needed
-          </p>
-
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            {[
-              { icon: Lock, label: "Encrypted" },
-              { icon: Zap, label: "Instant" },
-              { icon: ShieldCheck, label: "No spam" },
-              { icon: Sparkles, label: "10,000+ readings" },
-            ].map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background/40 border border-border/50">
-                <Icon className="h-3.5 w-3.5 text-primary" />
-                <span className="text-muted-foreground">{label}</span>
-              </div>
+          {/* Feature pills */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {["Encrypted", "Instant", "No Spam", "10,000+ Readings"].map((label) => (
+              <span
+                key={label}
+                className="px-4 py-1.5 rounded-full border border-border/60 bg-background/40 text-[10px] uppercase tracking-[0.25em] text-muted-foreground"
+              >
+                {label}
+              </span>
             ))}
           </div>
         </motion.div>
