@@ -1,13 +1,12 @@
 import { motion } from "framer-motion";
-import { Heart, Activity, Brain, Compass, Sun, Sparkles } from "lucide-react";
 
 const lines = [
-  { num: "01", icon: Heart, name: "Heart Line", title: "Emotional", titleSuffix: "Depth", desc: "Reveals your capacity for love, emotional resilience, and the patterns that shape your most intimate relationships." },
-  { num: "02", icon: Activity, name: "Life Line", title: "Vital", titleSuffix: "Energy", desc: "Reflects the quality and richness of your life journey — vitality, physical strength, and your key turning points." },
-  { num: "03", icon: Brain, name: "Head Line", title: "Mental", titleSuffix: "Clarity", desc: "Governs how you think, decide, and process the world — your intellectual style and natural depth of focus." },
-  { num: "04", icon: Compass, name: "Fate Line", title: "Destined", titleSuffix: "Path", desc: "Shows how strongly external forces and destiny shape your career choices and overall life direction." },
-  { num: "05", icon: Sun, name: "Apollo Line", title: "Creative", titleSuffix: "Fulfilment", desc: "Reveals your potential for recognition, creative achievement, and satisfaction in your chosen calling." },
-  { num: "06", icon: Sparkles, name: "Mercury Line", title: "Intuition", titleSuffix: "& Acumen", desc: "Governs your business instincts, intuitive gifts, and the subtle art of reading what others leave unsaid." },
+  { num: "01", name: "Heart Line", title: "Emotional", titleSuffix: "Depth", desc: "Reveals your capacity for love, emotional resilience, and the patterns that shape your most intimate relationships." },
+  { num: "02", name: "Life Line", title: "Vital", titleSuffix: "Energy", desc: "Reflects the quality and richness of your life journey — vitality, physical strength, and your key turning points." },
+  { num: "03", name: "Head Line", title: "Mental", titleSuffix: "Clarity", desc: "Governs how you think, decide, and process the world — your intellectual style and natural depth of focus." },
+  { num: "04", name: "Fate Line", title: "Destined", titleSuffix: "Path", desc: "Shows how strongly external forces and destiny shape your career choices and overall life direction." },
+  { num: "05", name: "Apollo Line", title: "Creative", titleSuffix: "Fulfilment", desc: "Reveals your potential for recognition, creative achievement, and satisfaction in your chosen calling." },
+  { num: "06", name: "Mercury Line", title: "Intuition", titleSuffix: "& Acumen", desc: "Governs your business instincts, intuitive gifts, and the subtle art of reading what others leave unsaid." },
 ];
 
 const PalmLines = () => (
@@ -40,28 +39,26 @@ const PalmLines = () => (
             whileHover={{ y: -6 }}
             className="group relative rounded-2xl glass p-7 overflow-hidden hover:border-primary/40 transition-all duration-500 hover:glow-gold"
           >
-            {/* animated line illustration */}
-            <svg className="absolute -top-2 -right-2 h-32 w-32 opacity-20 group-hover:opacity-50 transition-opacity" viewBox="0 0 100 100" fill="none">
+            {/* animated line illustration — only on hover */}
+            <svg className="absolute top-3 right-3 h-10 w-16 opacity-0 group-hover:opacity-60 transition-opacity duration-500" viewBox="0 0 100 60" fill="none">
               <path
-                d="M10 80 Q 30 20, 60 50 T 95 30"
+                d="M5 45 Q 25 10, 50 30 T 95 15"
                 stroke="hsl(46 80% 60%)"
                 strokeWidth="1.5"
-                strokeDasharray="200"
-                strokeDashoffset="200"
-                className="group-hover:[animation:draw-line_1.6s_ease-out_forwards]"
+                strokeLinecap="round"
+                strokeDasharray="160"
+                strokeDashoffset="160"
+                className="group-hover:[animation:draw-line_1.4s_ease-out_forwards]"
               />
             </svg>
 
-            <div className="relative flex items-start justify-between mb-6">
-              <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <l.icon className="h-5 w-5 text-primary" />
-              </div>
-              <span className="text-xs uppercase tracking-widest text-muted-foreground">{l.num} · {l.name}</span>
-            </div>
-            <h3 className="font-display text-3xl mb-3">
+            <p className="relative text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-5">
+              <span className="text-primary">{l.num}</span> · {l.name}
+            </p>
+            <h3 className="relative font-display text-3xl mb-3">
               <em className="text-gold-gradient not-italic font-medium">{l.title}</em> {l.titleSuffix}
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">{l.desc}</p>
+            <p className="relative text-sm text-muted-foreground leading-relaxed">{l.desc}</p>
           </motion.div>
         ))}
       </div>
