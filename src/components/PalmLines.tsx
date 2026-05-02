@@ -37,7 +37,7 @@ const PalmLines = () => (
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: i * 0.07 }}
             whileHover={{ y: -6 }}
-            className="group relative rounded-2xl glass p-7 overflow-hidden hover:border-primary/40 transition-all duration-500 hover:glow-gold"
+            className="group relative rounded-2xl glass p-7 overflow-hidden hover:border-primary/40 transition-all duration-500 hover:[box-shadow:0_18px_40px_-20px_hsl(46_75%_55%/0.55)]"
           >
             {/* animated line illustration — only on hover */}
             <svg className="absolute top-3 right-3 h-10 w-16 opacity-0 group-hover:opacity-60 transition-opacity duration-500" viewBox="0 0 100 60" fill="none">
