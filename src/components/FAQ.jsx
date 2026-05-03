@@ -33,8 +33,8 @@ const FAQ = () => {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="relative py-24 px-4 sm:px-8">
-      <div className="mx-auto max-w-5xl">
+    <section id="faq" className="relative py-24 px-4 sm:px-8 overflow-hidden">
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -61,48 +61,68 @@ const FAQ = () => {
           </p>
         </motion.div>
 
-        <div className="space-y-3">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className={`rounded-2xl glass overflow-hidden transition-all ${isOpen ? "border-primary/40 glow-gold" : "hover:border-primary/25"}`}
-              >
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-6 px-6 py-5 text-left group"
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
+          {/* Left Column: Image focused on the paper */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="relative w-full h-full min-h-[400px] rounded-3xl overflow-hidden glass-strong group"
+          >
+            <img
+              src="/faq-image.jpg"
+              alt="Palmistry Reading"
+              className="w-full h-full object-cover object-left-bottom scale-[1.05] transition-transform duration-700 group-hover:scale-[1.10]"
+            />
+            {/* Subtle glow overlay to blend with the dark theme */}
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-background/20" />
+            <div className="absolute inset-0 ring-1 ring-inset ring-primary/20 rounded-3xl" />
+          </motion.div>
+
+          {/* Right Column: FAQ Accordion */}
+          <div className="space-y-4">
+            {faqs.map((f, i) => {
+              const isOpen = open === i;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                  className={`rounded-2xl glass overflow-hidden transition-all ${isOpen ? "border-primary/40 glow-gold" : "hover:border-primary/25"}`}
                 >
-                  <span className="font-display text-lg sm:text-xl text-foreground">
-                    {f.q}
-                  </span>
-                  <span
-                    className={`shrink-0 h-9 w-9 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
+                  <button
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="w-full flex items-center justify-between gap-6 px-6 py-5 text-left group"
                   >
-                    <Plus className="h-4 w-4 text-primary" />
-                  </span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                    <span className="font-display text-lg sm:text-xl text-foreground">
+                      {f.q}
+                    </span>
+                    <span
+                      className={`shrink-0 h-9 w-9 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
                     >
-                      <p className="px-6 pb-6 text-sm text-muted-foreground leading-relaxed">
-                        {f.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+                      <Plus className="h-4 w-4 text-primary" />
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <p className="px-6 pb-6 text-sm text-muted-foreground leading-relaxed">
+                          {f.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
