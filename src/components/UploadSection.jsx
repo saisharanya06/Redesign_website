@@ -6,7 +6,8 @@ const PalmUpload = ({ side, label, hint }) => {
   const [preview, setPreview] = useState(null);
   const [scanning, setScanning] = useState(false);
   const [progress, setProgress] = useState(0);
-  const fileRef = useRef(null);
+  const uploadRef = useRef(null);
+  const cameraRef = useRef(null);
 
   const handleFile = (file) => {
     if (!file) return;
@@ -82,7 +83,7 @@ const PalmUpload = ({ side, label, hint }) => {
             </div>
           ) : (
             <button
-              onClick={() => fileRef.current?.click()}
+              onClick={() => uploadRef.current?.click()}
               aria-label={`Add ${label} photo`}
               className="relative h-16 w-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center hover:bg-primary/20 hover:scale-105 transition-all"
             >
@@ -94,13 +95,13 @@ const PalmUpload = ({ side, label, hint }) => {
         {/* Footer buttons */}
         <div className="flex items-center justify-center gap-3">
           <button
-            onClick={() => fileRef.current?.click()}
+            onClick={() => uploadRef.current?.click()}
             className="inline-flex items-center justify-center gap-1.5 px-5 py-1.5 rounded-full border border-border/60 bg-background/40 text-sm text-foreground hover:border-primary/40 transition-colors"
           >
             <Upload className="h-3.5 w-3.5" /> Upload
           </button>
           <button
-            onClick={() => fileRef.current?.click()}
+            onClick={() => cameraRef.current?.click()}
             className="inline-flex items-center justify-center gap-1.5 px-5 py-1.5 rounded-full border border-border/60 bg-background/40 text-sm text-foreground hover:border-primary/40 transition-colors"
           >
             <Camera className="h-3.5 w-3.5" /> Camera
@@ -116,9 +117,17 @@ const PalmUpload = ({ side, label, hint }) => {
         </div>
 
         <input
-          ref={fileRef}
+          ref={uploadRef}
           type="file"
           accept="image/*"
+          className="hidden"
+          onChange={(e) => handleFile(e.target.files?.[0])}
+        />
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
           className="hidden"
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
