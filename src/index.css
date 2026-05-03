@@ -89,6 +89,7 @@
     border: 1px solid hsl(46 50% 50% / 0.18);
   }
   .glow-gold { box-shadow: var(--shadow-gold); }
+  .glow-gold-bottom { box-shadow: 0 30px 60px -15px hsl(46 75% 55% / 0.5); }
   .glow-purple { box-shadow: var(--shadow-purple); }
   .border-gold { border: 1px solid hsl(46 65% 52% / 0.3); }
   .text-balance { text-wrap: balance; }
